@@ -180,6 +180,7 @@ All in `analysis/results/`. `./run.sh results` rebuilds every one of them except
 | Folder or file | What it is |
 |---|---|
 | `run.sh` | The one command for everything |
+| `LICENSE`, `THIRD_PARTY_NOTICES.md` | The licence of this project, and the licences of the parts that come from others |
 | `index.html`, `.nojekyll` | Only for the copy on GitHub Pages: `index.html` sends a visitor to the slides, and `.nojekyll` tells GitHub to serve the files as they are |
 | `analysis/` | One small script per step, plus the shared code in `dojo_analysis/` |
 | `analysis/config/` | All the settings, as plain-text files |
@@ -389,3 +390,9 @@ node --test gui/tests/*.test.js slides/tests/*.test.js
 ## What this was tested on
 
 macOS on Apple Silicon, with uv 0.13, git 2.55 and Node 22. It has not been tried on Linux or Windows. On Windows it would need WSL, the Linux system that Windows can run.
+
+## Licence
+
+The project's own code and text are under the MIT licence: see `LICENSE`. You may use, change and share them, as long as the licence text stays with them.
+
+Some parts come from others and keep their own licences: AgentDojo's task texts and data inside the logs and the replays (MIT), and the three fonts of the slides (SIL Open Font License). `THIRD_PARTY_NOTICES.md` lists them with their licences.
