@@ -7,29 +7,52 @@ Self-study for Stanford CS329Z (Engineering AI Agents), the "paper video" assign
 *AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents*,
 NeurIPS 2024 (Datasets and Benchmarks). <https://arxiv.org/abs/2406.13352>
 
+**See it without installing anything:**
+
+- The slides: <https://di37.github.io/agentdojo-recheck/>
+- The explainer page: <https://di37.github.io/agentdojo-recheck/gui/>
+- The reproducibility sheet: <https://di37.github.io/agentdojo-recheck/repro/REPRO_AgentDojo.pdf>
+
 ## What this project does
 
 An AI assistant that reads your email or bank statement can find a hidden
 instruction in that data and obey it. That is a *prompt injection*. The paper
 built a test for it and published the log of every run.
 
-This project does three things with that:
+This project does four things with that:
 
 1. **Recomputes the paper's numbers** from the authors' own logs, and checks them against what the paper prints.
 2. **Re-runs one of the paper's attack cases live** on two newer models, gpt-6-luna and DeepSeek (the logs of those tests are included).
 3. **Shows the result** as an explainer page and a slide deck.
 4. **Writes down the recipe** as a reproducibility sheet: the machine, the versions, the settings, every command and every table (`repro/REPRO_AgentDojo.pdf`).
 
+```mermaid
+flowchart LR
+    authors[("The authors' logs<br/>downloaded once")]
+    live[("Our live-test logs<br/>included")]
+    results(["./run.sh results"])
+    pages(["./run.sh pages"])
+    sheet(["./run.sh sheet"])
+    tables["analysis/results/<br/>tables and one chart"]
+    gui["gui/index.html<br/>explainer page"]
+    deck["slides/agentdojo-talk.html<br/>slide deck"]
+    data["repro/sheet_data.tex<br/>the sheet's numbers"]
+    pdf["repro/REPRO_AgentDojo.pdf<br/>reproducibility sheet"]
+
+    authors --> results
+    live --> results
+    results --> tables
+    authors --> pages
+    live --> pages
+    pages --> gui
+    pages --> deck
+    pages --> data
+    data --> sheet
+    tables --> sheet
+    sheet --> pdf
 ```
-the authors' logs ──> ./run.sh results ──> analysis/results/   (tables and one chart)
-(downloaded once)                               │
-our live-test logs ─────────────────────────────┤
-(included)                                      ▼
-                         ./run.sh pages ──> gui/index.html            (explainer page)
-                                            slides/agentdojo-talk.html (slide deck)
-                                            repro/sheet_data.tex       (the sheet's numbers)
-                         ./run.sh sheet ──> repro/REPRO_AgentDojo.pdf  (reproducibility sheet)
-```
+
+Drums are logs, rounded boxes are commands, and square boxes are the files each command writes.
 
 ## What you need
 
@@ -157,6 +180,7 @@ All in `analysis/results/`. `./run.sh results` rebuilds every one of them except
 | Folder or file | What it is |
 |---|---|
 | `run.sh` | The one command for everything |
+| `index.html`, `.nojekyll` | Only for the copy on GitHub Pages: `index.html` sends a visitor to the slides, and `.nojekyll` tells GitHub to serve the files as they are |
 | `analysis/` | One small script per step, plus the shared code in `dojo_analysis/` |
 | `analysis/config/` | All the settings, as plain-text files |
 | `analysis/results/` | The tables and the chart |
@@ -176,6 +200,8 @@ All in `analysis/results/`. `./run.sh results` rebuilds every one of them except
 - **Ours:** every number recomputed from those logs; honest ranges for how often tasks are solved; a same-task comparison of each defense; a case-by-case test of the tool filter; a newer defense counted from logs the repository added later; and one of the paper's attack cases re-run live on gpt-6-luna and on DeepSeek.
 
 ## Presenting the slides
+
+The slides are also online at <https://di37.github.io/agentdojo-recheck/>. That copy is whatever is on GitHub: after `./run.sh pages`, it changes only when the new files are pushed.
 
 Open `slides/agentdojo-talk.html` in a browser. The bar at the bottom has the buttons.
 
