@@ -1,0 +1,9 @@
+line-length = 120
+target-version = "py310"
+src = ["."]
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[lint.isort]
+known-first-party = ["dojo_analysis", "conftest"]

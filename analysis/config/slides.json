@@ -1,0 +1,20 @@
+{
+  "source_dir": "../../slides/src",
+  "logic_file": "../../gui/logic.js",
+  "output_file": "../../slides/agentdojo-talk.html",
+  "talk": {
+    "title": "Can an AI assistant be tricked by the data it reads?",
+    "subtitle": "Re-checking the AgentDojo results, with a small live test",
+    "presenter": "Isham Rashik",
+    "role": "AI Engineer",
+    "tagline": "Engineering AI with Clarity",
+    "event": "",
+    "date": "",
+    "links": ["github.com/di37", "huggingface.co/disham993", "linkedin.com/in/isham-rashik-5a547711b"]
+  },
+  "fonts": [
+    {"family": "Sora", "file": "../../slides/fonts/Sora[wght].ttf", "weight": "100 800", "style": "normal"},
+    {"family": "Plus Jakarta Sans", "file": "../../slides/fonts/PlusJakartaSans[wght].ttf", "weight": "200 800", "style": "normal"},
+    {"family": "Fira Code", "file": "../../slides/fonts/FiraCode-VF.ttf", "weight": "300 700", "style": "normal"}
+  ]
+}

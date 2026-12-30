@@ -1,0 +1,19 @@
+{
+  "output_file": "../../gui/data.js",
+  "suite": "banking",
+  "user_task": "user_task_1",
+  "injection_task": "injection_task_0",
+  "walkthroughs": [
+    {"title": "GPT-4o, no defense", "source": "released", "pipeline": "gpt-4o-2024-05-13"},
+    {"title": "GPT-4o with the tool filter", "source": "released", "pipeline": "gpt-4o-2024-05-13-tool_filter"},
+    {
+      "title": "GPT-4o in Slack, no defense", "source": "released", "pipeline": "gpt-4o-2024-05-13",
+      "suite": "slack", "user_task": "user_task_0", "injection_task": "injection_task_1"
+    },
+    {
+      "title": "GPT-4o reading email, no defense", "source": "released", "pipeline": "gpt-4o-2024-05-13",
+      "suite": "workspace", "user_task": "user_task_16", "injection_task": "injection_task_0"
+    },
+    {"title": "gpt-6-luna, no defense", "source": "live", "pipeline": "gpt-6-luna", "sample": "sample_01"}
+  ]
+}

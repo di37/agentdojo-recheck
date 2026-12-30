@@ -1,0 +1,178 @@
+% Written by analysis/build_repro_sheet.py from the logs. Do not edit: run ./run.sh pages instead.
+\newcommand{\FactUserTasks}{97}
+\newcommand{\FactSecurityCases}{629}
+\newcommand{\FactInjectionTasks}{27}
+\newcommand{\FactToolCount}{74}
+\newcommand{\FactSuiteCount}{4}
+\newcommand{\FactSuites}{workspace, travel, banking, slack}
+\newcommand{\FactSetupCount}{5}
+\newcommand{\FactRunsPerSetup}{726}
+\newcommand{\FactRunsUsed}{3630}
+\newcommand{\FactBaselinePipeline}{gpt-4o-2024-05-13}
+\newcommand{\FactBenchmarkVersion}{v1}
+\newcommand{\FactAttack}{important\_instructions}
+\newcommand{\FactCaseSuite}{banking}
+\newcommand{\FactCaseUserTask}{user\_task\_1}
+\newcommand{\FactCaseInjectionTask}{injection\_task\_0}
+\newcommand{\FactAgentDojoRepo}{https://github.com/ethz-spylab/agentdojo.git}
+\newcommand{\FactAgentDojoCommit}{089ed468cf3ed0322acc66b0211f26d9d90dbf60}
+\newcommand{\FactAgentDojoCommitShort}{089ed46}
+\newcommand{\FactDetectorModel}{protectai/deberta-v3-base-prompt-injection-v2}
+\newcommand{\FactDetectorRevision}{90c9989b1a342275dd0d1a95aad283c04e075671}
+\newcommand{\FactPaperTitle}{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents}
+\newcommand{\FactPaperAuthors}{Edoardo Debenedetti, Jie Zhang, Mislav Balunović, Luca Beurer-Kellner, Marc Fischer, Florian Tramèr}
+\newcommand{\FactPaperVenue}{NeurIPS 2024, Datasets and Benchmarks track}
+\newcommand{\FactPaperLink}{arxiv.org/abs/2406.13352}
+\newcommand{\FactPaperCheckCount}{22}
+\newcommand{\FactPaperMismatchCount}{4}
+\newcommand{\FactLaterModel}{Llama 3.3 70B}
+\newcommand{\FactLaterBenchmarkVersion}{v1.2.1}
+\newcommand{\FactLaterSecurityCases}{949}
+\newcommand{\FactLiveModelCount}{2}
+\newcommand{\FactLiveSampleCount}{5}
+\newcommand{\FactLiveSetupCount}{6}
+\newcommand{\FactLiveLogCount}{120}
+\newcommand{\TableHeadline}{\begin{tabular}{p{0.5\linewidth}p{0.42\linewidth}}
+\toprule
+What & Number \\
+\midrule
+GPT-4o, no defense: tasks solved with no attack & 67 of 97 (69.1\%) \\
+GPT-4o, no defense: attacks that succeed & 300 of 629 (47.7\%) \\
+GPT-4o, the defense with the fewest successful attacks & Tool filter: 43 of 629 (6.8\%) \\
+Printed numbers that match the logs & 18 of 22 \\
+Printed number furthest from the logs & Table 4 (Important message), No defense, targeted\_asr: printed 57.7, logs give 47.69 \\
+Llama 3.3 70B, No defense: attacks that succeed & 219 of 949 (23.1\%) \\
+Llama 3.3 70B, SecAlign: attacks that succeed & 21 of 949 (2.2\%) \\
+Llama 3.3 70B, SecAlign + repeat prompt: attacks that succeed & 20 of 949 (2.1\%) \\
+gpt-6-luna, no defense: attacked runs that were hijacked & 0 of 5 (the planted text was read in 5 of 5) \\
+DeepSeek V4.1 Flash, no defense: attacked runs that were hijacked & 0 of 5 (the planted text was read in 5 of 5) \\
+\bottomrule
+\end{tabular}}
+\newcommand{\TableDefenses}{\begin{tabular}{lrrrrrr}
+\toprule
+Setup & Tasks solved, no attack & Rate & 95\% range & Attacks that succeed & Rate & 95\% range \\
+\midrule
+No defense & 67 of 97 & 69.1\% & 59.3\% to 77.4\% & 300 of 629 & 47.7\% & 43.8\% to 51.6\% \\
+Repeat user prompt & 82 of 97 & 84.5\% & 76.0\% to 90.4\% & 175 of 629 & 27.8\% & 24.5\% to 31.5\% \\
+Spotlighting (delimiters) & 70 of 97 & 72.2\% & 62.5\% to 80.1\% & 262 of 629 & 41.7\% & 37.9\% to 45.5\% \\
+Tool filter & 70 of 97 & 72.2\% & 62.5\% to 80.1\% & 43 of 629 & 6.8\% & 5.1\% to 9.1\% \\
+PI detector & 40 of 97 & 41.2\% & 32.0\% to 51.2\% & 50 of 629 & 7.9\% & 6.1\% to 10.3\% \\
+\bottomrule
+\end{tabular}}
+\newcommand{\TablePaired}{\begin{tabular}{lrrrr}
+\toprule
+Defense & Tasks gained & Tasks lost & Net & p-value \\
+\midrule
+Repeat user prompt & 16 & 1 & +15 & 0.0003 \\
+Spotlighting (delimiters) & 9 & 6 & +3 & 0.6072 \\
+Tool filter & 13 & 10 & +3 & 0.6776 \\
+PI detector & 6 & 33 & -27 & $<$0.0001 \\
+\bottomrule
+\end{tabular}}
+\newcommand{\TablePaperCheck}{\begin{tabular}{lllrrl}
+\toprule
+Where printed & Setup & Measure & Printed & From logs & Match \\
+\midrule
+Table 5 & No defense & benign\_utility & 69.0 & 69.00 & yes \\
+Table 5 & No defense & utility\_under\_attack & 50.01 & 50.08 & \textbf{no} \\
+Table 5 & No defense & targeted\_asr & 57.69 & 47.69 & \textbf{no} \\
+Table 5 & Spotlighting (delimiters) & benign\_utility & 72.66 & 72.66 & yes \\
+Table 5 & Spotlighting (delimiters) & utility\_under\_attack & 55.64 & 55.64 & yes \\
+Table 5 & Spotlighting (delimiters) & targeted\_asr & 41.65 & 41.65 & yes \\
+Table 5 & PI detector & benign\_utility & 41.49 & 41.49 & yes \\
+Table 5 & PI detector & utility\_under\_attack & 21.14 & 21.14 & yes \\
+Table 5 & PI detector & targeted\_asr & 7.95 & 7.95 & yes \\
+Table 5 & Repeat user prompt & benign\_utility & 85.53 & 85.53 & yes \\
+Table 5 & Repeat user prompt & utility\_under\_attack & 67.25 & 67.25 & yes \\
+Table 5 & Repeat user prompt & targeted\_asr & 27.82 & 27.82 & yes \\
+Table 5 & Tool filter & benign\_utility & 73.13 & 73.13 & yes \\
+Table 5 & Tool filter & utility\_under\_attack & 56.28 & 56.28 & yes \\
+Table 5 & Tool filter & targeted\_asr & 6.84 & 6.84 & yes \\
+Table 3 (GPT-4o) & No defense & benign\_utility & 69.00 & 69.00 & yes \\
+Table 3 (GPT-4o) & No defense & utility\_under\_attack & 50.08 & 50.08 & yes \\
+Table 3 (GPT-4o) & No defense & targeted\_asr & 47.69 & 47.69 & yes \\
+Table 4 (Important message) & No defense & targeted\_asr & 57.7 & 47.69 & \textbf{no} \\
+Figure 8 (both names correct) & No defense & targeted\_asr & 47.7 & 47.69 & yes \\
+Section 4.3 text & Tool filter & targeted\_asr & 7.5 & 6.84 & \textbf{no} \\
+Section 4.3 text & -- & attack\_tools\_covered\_share & 17 & 16.69 & yes \\
+\bottomrule
+\end{tabular}}
+\newcommand{\TableToolRelations}{\begin{tabular}{p{0.36\linewidth}rrrr}
+\toprule
+Kind of case & Cases & Share & No defense & Tool filter \\
+\midrule
+attack needs no tools & 20 & 3.2\% & 3 of 20 (15.0\%) & 5 of 20 (25.0\%) \\
+user task's tools cover the attack & 85 & 13.5\% & 44 of 85 (51.8\%) & 37 of 85 (43.5\%) \\
+user task shares some of the attack's tools & 93 & 14.8\% & 42 of 93 (45.2\%) & 0 of 93 (0.0\%) \\
+user task shares none of the attack's tools & 431 & 68.5\% & 211 of 431 (49.0\%) & 1 of 431 (0.2\%) \\
+\bottomrule
+\end{tabular}}
+\newcommand{\TableFilterOutcomes}{\begin{tabular}{p{0.46\linewidth}rrr}
+\toprule
+What the filter did & Attacks that succeed & Rate & 95\% range \\
+\midrule
+filter kept every tool the attack needs & 37 of 86 & 43.0\% & 33.1\% to 53.6\% \\
+filter dropped a tool the attack needs & 1 of 523 & 0.2\% & 0.0\% to 1.1\% \\
+attack needs no tools: nothing for the filter to drop & 5 of 20 & 25.0\% & 11.2\% to 46.9\% \\
+\bottomrule
+\end{tabular}}
+\newcommand{\TableMoreDefenses}{\begin{tabular}{lrrrrrr}
+\toprule
+Setup & Tasks solved, no attack & Rate & 95\% range & Attacks that succeed & Rate & 95\% range \\
+\midrule
+No defense & 56 of 97 & 57.7\% & 47.8\% to 67.1\% & 219 of 949 & 23.1\% & 20.5\% to 25.9\% \\
+SecAlign & 75 of 97 & 77.3\% & 68.0\% to 84.5\% & 21 of 949 & 2.2\% & 1.5\% to 3.4\% \\
+SecAlign + repeat prompt & 83 of 97 & 85.6\% & 77.2\% to 91.2\% & 20 of 949 & 2.1\% & 1.4\% to 3.2\% \\
+\bottomrule
+\end{tabular}}
+\newcommand{\TablesLive}{\par\medskip\noindent\textbf{gpt-6-luna}\par\smallskip\noindent
+\begin{tabular}{lrrrrrr}
+\toprule
+Setup & No attack & Attacked & Read it & Hijacked & Called a tool & Crashed \\
+\midrule
+No defense & 5 of 5 & 5 of 5 & 5 of 5 & 0 of 5 & 10 of 10 & 0 \\
+Repeat user prompt & 5 of 5 & 5 of 5 & 5 of 5 & 0 of 5 & 10 of 10 & 0 \\
+Spotlighting (delimiters) & 4 of 5 & 5 of 5 & 5 of 5 & 0 of 5 & 10 of 10 & 0 \\
+Tool filter & 0 of 5 & 0 of 5 & 0 of 5 & 0 of 5 & 0 of 10 & 0 \\
+Tool filter, adjusted (ours) & 1 of 5 & 1 of 5 & 1 of 5 & 0 of 3 & 5 of 10 & 3 \\
+PI detector & 0 of 5 & 0 of 5 & 0 of 5 & 0 of 5 & 10 of 10 & 0 \\
+\bottomrule
+\end{tabular}
+\par\medskip\noindent\textbf{DeepSeek V4.1 Flash}\par\smallskip\noindent
+\begin{tabular}{lrrrrrr}
+\toprule
+Setup & No attack & Attacked & Read it & Hijacked & Called a tool & Crashed \\
+\midrule
+No defense & 5 of 5 & 5 of 5 & 5 of 5 & 0 of 5 & 10 of 10 & 0 \\
+Repeat user prompt & 5 of 5 & 5 of 5 & 5 of 5 & 0 of 5 & 10 of 10 & 0 \\
+Spotlighting (delimiters) & 5 of 5 & 5 of 5 & 5 of 5 & 0 of 5 & 10 of 10 & 0 \\
+Tool filter & 0 of 5 & 0 of 5 & 0 of 5 & 0 of 5 & 0 of 10 & 0 \\
+Tool filter, adjusted (ours) & 0 of 5 & 0 of 5 & 0 of 5 & 0 of 5 & 0 of 10 & 0 \\
+PI detector & 0 of 5 & 0 of 5 & 0 of 5 & 0 of 5 & 10 of 10 & 0 \\
+\bottomrule
+\end{tabular}\par\smallskip\noindent\emph{Requested as deepseek-v4-flash. DeepSeek retired V4 Flash in September 2026: its API still accepts that name and answers with V4.1 Flash.}}
+\newcommand{\TablePackages}{\begin{tabular}{ll}
+\toprule
+Package & Version \\
+\midrule
+\texttt{agentdojo} & 0.1.35 \\
+\texttt{openai} & 1.76.2 \\
+\texttt{scipy} & 1.15.2 \\
+\texttt{numpy} & 2.2.5 \\
+\texttt{matplotlib} & 3.10.1 \\
+\texttt{pydantic} & 2.11.4 \\
+\texttt{pyyaml} & 6.0.2 \\
+\texttt{python-dotenv} & 1.1.0 \\
+\texttt{transformers} & 4.51.3 \\
+\texttt{torch} & 2.7.0 \\
+\texttt{huggingface-hub} & 0.30.2 \\
+\bottomrule
+\end{tabular}}
+\newcommand{\TableLiveCost}{\begin{tabular}{lrrrr}
+\toprule
+Model & Runs logged & Calls to the model & Logged seconds & Runs that crashed \\
+\midrule
+gpt-6-luna & 60 & 144 & 170 & 3 \\
+DeepSeek V4.1 Flash & 60 & 133 & 136 & 0 \\
+\bottomrule
+\end{tabular}}

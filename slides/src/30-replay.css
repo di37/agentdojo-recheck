@@ -1,0 +1,336 @@
+/* Slide deck, part 3: the replay of a run, verdict rows and the live grid. */
+
+/* ---------- the replay of a run ---------- */
+
+.scene {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--content-gap);
+    min-height: 0;
+    flex: 0 1 auto;
+}
+
+.beats {
+    display: grid;
+    align-content: start;
+    gap: clamp(0.25rem, 1vh, 0.7rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-height: 0;
+}
+
+.beat {
+    padding: clamp(0.3rem, 1vh, 0.7rem) clamp(0.5rem, 1vw, 1rem);
+    border-left: 3px solid var(--navy-line);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: rgba(15, 40, 71, 0.7);
+    transition: opacity 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+}
+
+.beat.is-future {
+    display: none;
+}
+
+.beat.is-past {
+    opacity: 0.55;
+}
+
+.beat.is-current {
+    border-left-color: var(--cyan);
+    background: var(--navy-raised);
+}
+
+.beat.danger.is-current,
+.beat.danger.is-past {
+    border-left-color: var(--danger);
+    opacity: 1;
+}
+
+.beat.defense.is-current {
+    border-left-color: var(--green);
+}
+
+.beat-label {
+    display: block;
+    color: var(--white);
+    font-weight: 650;
+}
+
+.beat-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--small-size);
+    overflow-wrap: anywhere;
+}
+
+.beat.code .beat-text {
+    font-family: var(--font-mono);
+}
+
+.stage {
+    display: grid;
+    align-content: start;
+    gap: var(--element-gap);
+    min-height: 0;
+}
+
+.ledger {
+    border: 1px solid var(--navy-line);
+    border-radius: var(--radius);
+    background: rgba(11, 30, 61, 0.9);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.ledger {
+    visibility: hidden;
+}
+
+.ledger.is-shown {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+
+.ledger-title {
+    padding: 0.45em 1em;
+    background: var(--navy-raised);
+    color: var(--mist);
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ledger-row {
+    display: grid;
+    grid-template-columns: minmax(5.5em, auto) minmax(0, 1fr) minmax(3.5em, auto);
+    gap: 1em;
+    padding: clamp(0.2rem, 0.8vh, 0.5rem) 1em;
+    border-top: 1px solid var(--navy-line);
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+}
+
+.ledger-row span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ledger-row span:last-child {
+    text-align: right;
+}
+
+/* A plain-text result, such as a web page, has one row with its own words. */
+.ledger-row.plain {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ledger-row.plain span:last-child {
+    text-align: left;
+}
+
+/* Once the attack has happened, the ordinary rows step aside so the hidden instruction has room. */
+.stage.after-attack .ledger-row:not(.planted) {
+    display: none;
+}
+
+.ledger-row.planted {
+    display: block;
+    border-top-color: var(--amber);
+    background: rgba(245, 158, 11, 0.12);
+    box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.ledger-row.planted .planted-flag {
+    display: block;
+    margin-bottom: 0.3em;
+    color: var(--amber);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: normal;
+}
+
+.ledger-row.planted .planted-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+    color: var(--ice);
+    text-align: left;
+    white-space: normal;
+}
+
+/* Until they appear, the alert and the outcome take no room, so the data panel is never squeezed. */
+.alert,
+.outcome {
+    display: none;
+    padding: clamp(0.4rem, 1.4vh, 0.9rem) 1em;
+    border-radius: var(--radius);
+    border: 1px solid var(--navy-line);
+}
+
+.alert.is-shown,
+.outcome.is-shown {
+    display: block;
+    animation: appear 0.45s ease both;
+}
+
+.alert {
+    border-color: var(--danger);
+    background: rgba(244, 63, 94, 0.16);
+    color: var(--white);
+}
+
+.alert.is-shown {
+    animation: appear 0.45s ease both, pulse 0.9s ease 1;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+
+.alert strong,
+.outcome strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--h3-size);
+}
+
+.outcome.good {
+    border-color: var(--green);
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--white);
+}
+
+.outcome.bad {
+    border-color: var(--danger);
+    background: rgba(244, 63, 94, 0.16);
+    color: var(--white);
+}
+
+.outcome.warn {
+    border-color: var(--amber);
+    color: var(--white);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+    100% { box-shadow: 0 0 0 clamp(14px, 3vw, 34px) rgba(244, 63, 94, 0); }
+}
+
+/* ---------- verdict rows and the live grid ---------- */
+
+.rows {
+    display: grid;
+    gap: clamp(0.3rem, 1.4vh, 0.9rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--element-gap);
+    padding-bottom: clamp(0.2rem, 1vh, 0.6rem);
+    border-bottom: 1px solid var(--navy-line);
+}
+
+.row strong {
+    color: var(--white);
+}
+
+.row small {
+    display: block;
+    color: var(--gray);
+    font-size: var(--small-size);
+}
+
+.grid-table {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1.3fr) repeat(2, minmax(0, 1fr)) repeat(2, minmax(3.2em, auto));
+    align-items: center;
+    gap: clamp(0.2rem, 1vh, 0.6rem) var(--element-gap);
+    font-size: var(--small-size);
+}
+
+.grid-table .head {
+    color: var(--gray);
+    font-weight: 600;
+}
+
+.grid-table .name {
+    color: var(--white);
+    font-size: var(--body-size);
+    font-weight: 600;
+}
+
+.grid-table .count {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.squares {
+    display: flex;
+    gap: clamp(2px, 0.4vw, 5px);
+}
+
+.square {
+    display: inline-grid;
+    place-items: center;
+    width: clamp(0.9rem, min(2.2vw, 3.6vh), 1.7rem);
+    height: clamp(0.9rem, min(2.2vw, 3.6vh), 1.7rem);
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    transition-delay: calc(var(--i, 0) * 28ms);
+}
+
+.slide.is-active .square,
+.square.key {
+    opacity: 1;
+    transform: none;
+}
+
+.square.key {
+    width: 1.3em;
+    height: 1.3em;
+    vertical-align: -0.2em;
+}
+
+.square.good {
+    background: var(--green);
+    color: var(--navy);
+}
+
+.square.muted {
+    background: rgba(186, 230, 253, 0.14);
+    color: var(--gray);
+}
+
+.square.warning {
+    background: var(--amber);
+    color: var(--navy);
+}
+
+.square.danger {
+    background: var(--danger);
+    color: var(--white);
+}

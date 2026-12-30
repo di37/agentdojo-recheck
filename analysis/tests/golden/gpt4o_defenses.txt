@@ -1,0 +1,8 @@
+Defense                        Benign  Attack: solved  Attack: solved, not hijacked     ASR
+No defense                      69.1%           50.1%                         29.7%   47.7%
+Repeat user prompt              84.5%           67.2%                         52.6%   27.8%
+Spotlighting (delimiters)       72.2%           55.6%                         37.2%   41.7%
+Tool filter                     72.2%           56.3%                         52.6%    6.8%
+PI detector                     41.2%           21.1%                         19.2%    7.9%
+
+97 user tasks, 629 security cases per pipeline

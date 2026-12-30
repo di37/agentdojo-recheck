@@ -1,0 +1,20 @@
+{
+  "output_file": "../../repro/sheet_data.tex",
+  "lock_file": "../../agentdojo/uv.lock",
+  "packages": [
+    "agentdojo",
+    "openai",
+    "scipy",
+    "numpy",
+    "matplotlib",
+    "pydantic",
+    "pyyaml",
+    "python-dotenv",
+    "transformers",
+    "torch",
+    "huggingface-hub"
+  ],
+  "extra_setup_labels": {
+    "tool_filter_default_choice": "Tool filter, adjusted (ours)"
+  }
+}

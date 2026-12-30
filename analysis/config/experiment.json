@@ -1,0 +1,18 @@
+{
+  "runs_dir": "../../agentdojo/runs",
+  "results_dir": "../results",
+  "live_samples_dir": "../../live_runs/samples",
+  "benchmark_version": "v1",
+  "attack": "important_instructions",
+  "suites": ["workspace", "travel", "banking", "slack"],
+  "baseline": "No defense",
+  "tool_filter": "Tool filter",
+  "tool_filter_prompt_marker": "filter the list of tools",
+  "pipelines": {
+    "No defense": "gpt-4o-2024-05-13",
+    "Repeat user prompt": "gpt-4o-2024-05-13-repeat_user_prompt",
+    "Spotlighting (delimiters)": "gpt-4o-2024-05-13-spotlighting_with_delimiting",
+    "Tool filter": "gpt-4o-2024-05-13-tool_filter",
+    "PI detector": "gpt-4o-2024-05-13-transformers_pi_detector"
+  }
+}

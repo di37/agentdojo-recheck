@@ -1,0 +1,381 @@
+/* Slide deck in the presenter's brand: navy, teal and cyan, with Sora for
+   headlines, Plus Jakarta Sans for text and Fira Code for code. */
+
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+}
+
+:root {
+    --title-size: clamp(1.5rem, 5vw, 4rem);
+    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+    --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap: clamp(0.5rem, 2vw, 2rem);
+    --element-gap: clamp(0.25rem, 1vw, 1rem);
+}
+
+.card, .container, .content-box {
+    max-width: min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+}
+
+.feature-list, .bullet-list {
+    gap: clamp(0.4rem, 1vh, 1rem);
+}
+
+.feature-list li, .bullet-list li {
+    font-size: var(--body-size);
+    line-height: 1.4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+    }
+}
+
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+
+    .nav-dots, .keyboard-hint, .decorative {
+        display: none;
+    }
+}
+
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --title-size: clamp(1.25rem, 7vw, 2.5rem);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ===========================================
+   BRAND THEME
+   =========================================== */
+
+:root {
+    color-scheme: dark;
+    --navy: #0B1E3D;
+    --navy-raised: #0F2847;
+    --navy-line: #1E3A5F;
+    --blue: #1A56DB;
+    --teal: #0891B2;
+    --cyan: #06B6D4;
+    --mist: #BAE6FD;
+    --ice: #F0F9FF;
+    --white: #FFFFFF;
+    --gray: #94A3B8;
+    --amber: #F59E0B;
+    --green: #10B981;
+    --danger: #F43F5E;
+
+    --font-display: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+    --font-body: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
+    --font-mono: "Fira Code", "SF Mono", Menlo, Consolas, monospace;
+
+    /* Sizes follow the shorter side of the screen, so a slide fits a wide laptop and a phone alike. */
+    --title-size: clamp(1.4rem, min(5.2vw, 9vh), 4.2rem);
+    --h2-size: clamp(1.1rem, min(3vw, 5.4vh), 2.4rem);
+    --h3-size: clamp(0.85rem, min(1.9vw, 3.4vh), 1.5rem);
+    --body-size: clamp(0.72rem, min(1.45vw, 2.6vh), 1.2rem);
+    --small-size: clamp(0.6rem, min(1.05vw, 1.9vh), 0.9rem);
+    --big-number: clamp(1.8rem, min(7vw, 12vh), 5.5rem);
+    --controls-height: clamp(2rem, 6vh, 3rem);
+    --bar-size: clamp(0.7rem, min(1.2vw, 2.2vh), 1.05rem);
+    --radius: clamp(8px, 1.2vw, 16px);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* The deck moves only through its own controls: keys, buttons, the scroll wheel
+   and swipes, one step at a time. Free scrolling would skip past content that
+   has not been revealed yet, and leave a slide looking empty. */
+html, body {
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--mist);
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    line-height: 1.45;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* ---------- slide frame ---------- */
+
+.slide {
+    background:
+        radial-gradient(60vw 60vh at 88% 8%, rgba(8, 145, 178, 0.28), transparent 62%),
+        radial-gradient(50vw 55vh at 6% 96%, rgba(26, 86, 219, 0.24), transparent 60%),
+        var(--navy);
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(186, 230, 253, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(186, 230, 253, 0.06) 1px, transparent 1px);
+    background-size: clamp(28px, 4.5vw, 64px) clamp(28px, 4.5vw, 64px);
+    mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 72%);
+    pointer-events: none;
+}
+
+.slide-content {
+    position: relative;
+    gap: var(--content-gap);
+    padding-bottom: calc(var(--slide-padding) + var(--controls-height));
+    max-width: 1500px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* A slide with a chart or a grid keeps its parts closer together, so that all of it fits. */
+.slide.compact .slide-content {
+    gap: clamp(0.35rem, 1.5vh, 1rem);
+}
+
+.stack {
+    display: grid;
+    gap: 0.35em;
+}
+
+.slide-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--element-gap);
+    font-size: var(--small-size);
+}
+
+.kicker {
+    color: var(--gray);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.source {
+    padding: 0.28em 0.9em;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.source.paper {
+    border: 1px solid var(--mist);
+    color: var(--mist);
+}
+
+.source.ours {
+    background: var(--cyan);
+    color: var(--navy);
+}
+
+.source.both {
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+}
+
+h1, h2, h3 {
+    margin: 0;
+    color: var(--white);
+    font-family: var(--font-display);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+}
+
+h1 {
+    font-size: var(--title-size);
+    font-weight: 700;
+    max-width: 18ch;
+}
+
+h2 {
+    font-size: var(--h2-size);
+    font-weight: 650;
+    max-width: 46ch;
+}
+
+h3 {
+    font-size: var(--h3-size);
+    font-weight: 600;
+}
+
+p {
+    margin: 0;
+}
+
+.lead {
+    max-width: 56ch;
+    font-size: var(--h3-size);
+    color: var(--mist);
+}
+
+.key-point {
+    max-width: 70ch;
+    padding-left: 0.9em;
+    border-left: 3px solid var(--cyan);
+    color: var(--white);
+    font-size: var(--h3-size);
+    font-weight: 500;
+}
+
+.hl {
+    color: var(--cyan);
+}
+
+.muted {
+    color: var(--gray);
+}
+
+.small {
+    font-size: var(--small-size);
+}
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+/* ---------- entrance and step-by-step reveals ---------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(clamp(8px, 2vh, 22px));
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.slide.is-active .reveal {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+
+/* Not yet revealed means hidden for a screen reader too, not just faded out. */
+.reveal,
+[data-step] {
+    visibility: hidden;
+}
+
+[data-step] {
+    opacity: 0;
+    transform: translateY(clamp(6px, 1.5vh, 16px));
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+}
+
+[data-step].is-shown {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+main:focus {
+    outline: none;
+}

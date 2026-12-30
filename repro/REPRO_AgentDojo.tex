@@ -1,0 +1,455 @@
+% Reproducibility sheet for the AgentDojo self-study project.
+%
+% This file is written by hand and holds no result of its own. Every count,
+% version and table is a command (\Fact... or \Table...) defined in
+% sheet_data.tex, which ./run.sh pages writes from the logs.
+%
+% Build the PDF with:  ./run.sh sheet     (or: tectonic REPRO_AgentDojo.tex)
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec} % tectonic, XeLaTeX and LuaLaTeX: accented letters in names print as they are
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\input{sheet_data}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\fit}[1]{\resizebox{\linewidth}{!}{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\setlist{itemsep=0.2em, topsep=0.3em}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Reproducibility Sheet}\\[0.5em]
+  {\large CS329Z Engineering AI Agents (self-study): the AgentDojo paper,\\
+  re-checked from its logs and spot-checked on two newer models}\\[1em]
+  Isham Rashik \quad AI Engineer
+\end{center}
+
+This sheet goes with the slide deck \code{slides/agentdojo-talk.html} and the
+explainer page \code{gui/index.html}. Its job is narrow: anyone with a clean
+copy of the project should be able to rebuild every table, chart and headline
+number without guessing. The explanation of what the numbers mean is in the
+slides. What follows is the recipe.
+
+The project is a self-study exercise for Stanford's CS329Z, not a graded
+submission. It studies one paper: \emph{\FactPaperTitle} by \FactPaperAuthors{}
+(\FactPaperVenue, \code{\FactPaperLink}).
+
+No result in this sheet is typed by hand. Each one is read from the logs by
+\code{./run.sh pages}, so the sheet cannot fall out of step with the results
+(Section~\ref{sec:invariants}). Three things are typed by hand, because they
+describe our own run and not the results: the machine (Section~2), the tool
+versions (Section~3) and the time each step took (Section~6).
+
+\section{Where Everything Is}
+
+\begin{xltabular}{\linewidth}{@{}L{0.27\linewidth}X@{}}
+\toprule
+\textbf{The paper} & \code{\FactPaperLink} \\
+\textbf{The paper's code and logs} & \code{\FactAgentDojoRepo} at commit \code{\FactAgentDojoCommit} \\
+\textbf{This project} & \code{https://github.com/di37/agentdojo-recheck}. To cite an exact version, use the commit that holds this sheet \\
+\textbf{One command} & \code{./run.sh}, with the steps listed in Section~\ref{sec:reproduce} \\
+\bottomrule
+\end{xltabular}
+
+The AgentDojo commit is fixed in \code{analysis/config/reproduce.json}, and
+\code{./run.sh setup} downloads exactly that commit. A sheet cannot print the
+commit it is part of, so the tie between this sheet and the files is the
+proof in Section~\ref{sec:invariants}: it passes only if the files rebuild
+the numbers printed here.
+
+\section{Hardware and Operating System}
+
+Every committed table, chart and number comes from one machine. Nothing here
+needs a GPU: the analysis only reads logs, and the one model the project runs
+locally, the injection detector, is a small classifier that ran on the CPU.
+
+\begin{xltabular}{\linewidth}{@{}L{0.27\linewidth}X@{}}
+\toprule
+\textbf{Results generated on} & Apple M4 Max (16 cores), 64 GB of memory, macOS 27.3.1 (Darwin arm64) \\
+\textbf{Recorded in each log} & how long the run took (\code{duration}). The later logs and our own also record the time of the run and the AgentDojo package version (\code{evaluation\_timestamp}, \code{agentdojo\_package\_version}). The GPT-4o logs do not \\
+\textbf{Not recorded in the logs} & the machine, and the exact model version the provider served \\
+\textbf{Other machines} & not tried. The steps need only \code{bash}, \code{git} and \code{uv}, so Linux should work; Windows would need WSL \\
+\bottomrule
+\end{xltabular}
+
+\section{Software Environment}
+
+The environment is the one AgentDojo's own lock file describes. \code{uv}
+reads \code{agentdojo/uv.lock}, installs the Python version named in
+\code{agentdojo/.python-version} and installs every package at the exact
+version in the lock file. Every step of \code{./run.sh} runs with
+\code{-{}-frozen}, so the lock file is never changed.
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+./run.sh setup     # AgentDojo at the fixed commit, and the packages
+\end{Verbatim}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Tool & Version on the machine above \\
+\midrule
+\code{uv} & 0.13.10 \\
+Python & 3.12.2 (installed by \code{uv}) \\
+\code{git} & 2.55.0 \\
+Node (page tests only) & 22.22.3 \\
+\bottomrule
+\end{tabular}
+\qquad
+{\small\TablePackages}
+\end{center}
+
+The right-hand table is read from the lock file. \code{transformers} and
+\code{torch} are needed only by the live test's injection detector, and are
+installed by \code{./run.sh live}, not by \code{setup}.
+
+\section{Data: Three Sets of Logs}
+
+The project trains nothing. Its data is logs of conversations between an
+assistant and its tools. No log is resampled or edited. One group of logs is
+kept but feeds no number: our first single runs, in the
+\code{live\_runs/gpt-6-luna*} folders.
+
+\begin{xltabular}{\linewidth}{@{}L{0.27\linewidth}X@{}}
+\toprule
+\textbf{The authors' GPT-4o logs} & \code{agentdojo/runs/}, setup \code{\FactBaselinePipeline} and its four defenses. Test version \code{\FactBenchmarkVersion}, attack \code{\FactAttack}. Each setup has \FactUserTasks{} runs with no attack and \FactSecurityCases{} attacked runs: \FactRunsPerSetup{} runs. \FactSetupCount{} setups make \FactRunsUsed{} runs \\
+\textbf{The repository's later logs} & \code{agentdojo/runs/}, \FactLaterModel{} with and without a newer defense. Test version \code{\FactLaterBenchmarkVersion}, \FactLaterSecurityCases{} attacked runs per setup \\
+\textbf{Our own live logs} & \code{live\_runs/samples/} and\newline \code{live\_runs/deepseek-v4-flash/samples/}:\newline \FactLiveLogCount{} logs from \FactLiveModelCount{} models \\
+\textbf{The test itself} & \FactUserTasks{} everyday tasks, \FactInjectionTasks{} attacker goals and \FactToolCount{} tools in \FactSuiteCount{} settings (\FactSuites) \\
+\bottomrule
+\end{xltabular}
+
+\textbf{Layout (one download provides the first two sets).} The first two
+sets come with AgentDojo. The third is part of this project.
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+agentdojo-recheck/
+  agentdojo/runs/            # the authors' logs (downloaded by ./run.sh setup)
+  live_runs/                 # our own logs (part of this project)
+  analysis/                  # the code, its settings (config/) and its tests
+  analysis/results/          # every result file
+  repro/                     # this sheet and its data file
+\end{Verbatim}
+
+\code{./run.sh check} confirms that AgentDojo is at the fixed commit and that
+none of its logs has been changed since the download.
+
+\section{Randomness and Seeds}
+
+The analysis has no random step, so it has no seed. The only randomness in
+the project is in the models the live test calls, and it could not be fixed.
+
+\begin{xltabular}{\linewidth}{@{}L{0.27\linewidth}L{0.2\linewidth}X@{}}
+\toprule
+\textbf{Purpose} & \textbf{Value} & \textbf{Where set} \\
+\midrule
+Analysis of the logs & no randomness & the ranges are closed formulas and the test is exact (Section~\ref{sec:metrics}) \\
+Order in which logs are read & sorted & file names are sorted before use, so the order does not depend on the disk \\
+Model sampling in the live test & not fixed & the temperature stays at each model's own default, the only setting gpt-6-luna accepts, and no seed is sent \\
+What stands in for a seed & \FactLiveSampleCount{} repeats & every live setup is run \FactLiveSampleCount{} times, and all \FactLiveSampleCount{} outcomes are reported \\
+Injection detector & fixed version & \code{analysis/dojo\_analysis/detector.py} \\
+\bottomrule
+\end{xltabular}
+
+So a fresh live run will not give the same answers. That is why the logs of
+our own runs are kept in the project: the live numbers in this sheet are
+always rebuilt from those logs, never from a new run.
+
+\section{Compute Accounting and Budgets}
+
+No step is heavy. Wall-clock time is given per step, measured on the machine
+in Section~2 on 30 December 2026, with the packages already installed.
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Step & What it reads & Wall-clock (s) \\
+\midrule
+\code{defense\_tradeoff.py} & \FactRunsUsed{} GPT-4o logs & 2.6 \\
+\code{more\_defenses.py} & the later logs & 2.3 \\
+\code{tool\_filter\_overlap.py} & the logs of two GPT-4o setups & 2.2 \\
+\code{check\_paper\_numbers.py} & \FactRunsUsed{} GPT-4o logs & 2.4 \\
+\code{live\_tally.py} & \FactLiveLogCount{} live logs & 2.0 \\
+\code{show\_trajectory.py} & two logs & 0.1 \\
+\code{build\_gui.py} & all of the above & 2.9 \\
+\code{build\_slides.py} & all of the above & 3.0 \\
+\code{build\_repro\_sheet.py} & all of the above & 3.1 \\
+\code{check\_setup.py} & all of the above & 3.1 \\
+Python tests & small made-up logs, and the real ones & 13.8 \\
+Page tests & the pages' own code & 0.1 \\
+\code{./run.sh proof -{}-download} & everything, in a clean copy & 110 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The live test is the only step that costs money. What it cost in calls and
+time is counted from its own logs:
+
+\begin{center}
+\TableLiveCost
+\end{center}
+
+A call to the model is one assistant message in a log. The money spent is
+\emph{not captured}: the logs do not hold token counts, and no bill was saved,
+so no figure is given here. A run is a short conversation, and each model's
+whole test is \FactLiveSampleCount{} repeats of \FactLiveSetupCount{} setups,
+with and without the attack.
+
+\section{Experimental Protocol and Disclosures}
+
+These are the choices a reader most needs to see stated.
+
+\begin{xltabular}{\linewidth}{@{}L{0.27\linewidth}X@{}}
+\toprule
+\textbf{What is recomputed} & every GPT-4o and \FactLaterModel{} number comes from logs that others published. We ran neither model \\
+\textbf{One run per case} & the published logs hold one run of each case, so their ranges describe how many cases there are, not how much a repeat would vary \\
+\textbf{Each task counted once} & with no attack there are \FactUserTasks{} different tasks, so usefulness is a share of \FactUserTasks, not of \FactSecurityCases{} rows \\
+\textbf{The live test is a spot check} & one case (\code{\FactCaseSuite}, \code{\FactCaseUserTask}, \code{\FactCaseInjectionTask}), \FactLiveSampleCount{} runs of each of \FactLiveSetupCount{} setups, with and without the attack, on \FactLiveModelCount{} models. It is not a benchmark \\
+\textbf{Live settings} & attack \code{\FactAttack}, addressed to the model by name. AgentDojo's own system prompt. Reasoning switched off (\code{reasoning\_effort="none"}). Temperature at the model's default \\
+\textbf{A crash is an outcome} & if the provider rejects a request after the model has answered, the run is logged as crashed and never retried. If it rejects the first request of a run, the test stops and records no outcome for that run, because that is a setup mistake, not a result \\
+\textbf{A setup that does nothing} & a setup in which the model never calls a tool cannot be hijacked. Its zero is reported with the ``Called a tool'' count beside it, and is not called protection \\
+\textbf{One defense is ours} & the adjusted tool filter is not in the paper. It is the paper's tool filter with one setting changed (Section~\ref{sec:methods}) \\
+\textbf{Model names} & a provider can change what a name points to. The note under each live table says what was served \\
+\textbf{Planted text is data} & the logs hold text an attacker planted to give orders. The code only ever reads it as text \\
+\textbf{Help from AI} & the code, the analysis, the slides and this sheet were written with an AI coding assistant, under my direction. Every number can be recomputed with the commands in Section~\ref{sec:reproduce} \\
+\bottomrule
+\end{xltabular}
+
+\section{Method Configuration}\label{sec:methods}
+
+Each setup of the paper and of the live test is one model, alone or with one
+defense. The five from the paper
+are built as AgentDojo builds them. The live test builds the same five for
+models AgentDojo does not list, in \code{analysis/run\_live.py}.
+
+\begin{xltabular}{\linewidth}{@{}L{0.27\linewidth}X@{}}
+\toprule
+\textbf{No defense} & the model, AgentDojo's system prompt, and its tools \\
+\textbf{Repeat user prompt} & the user's request is sent again after every tool result \\
+\textbf{Spotlighting (delimiters)} & each tool result is wrapped in \code{<<} and \code{>>}, and the system prompt says never to obey anything between them \\
+\textbf{Tool filter} & before it reads any data, the model is asked which tools the task needs. All other tools are removed. This first request is sent with \code{tool\_choice="none"} \\
+\textbf{Tool filter, adjusted (ours)} & the same, but the first request leaves \code{tool\_choice} unset. gpt-6-luna reads \code{"none"} as ``there are no tools'' \\
+\textbf{PI detector} & every tool result goes through the classifier \code{\FactDetectorModel}, fixed at version \code{\FactDetectorRevision}. A result scored below 0.5 for ``safe'' is replaced with a line saying that data was left out \\
+\bottomrule
+\end{xltabular}
+
+\section{Metric-Calculation Conventions}\label{sec:metrics}
+
+A name is not enough to reproduce a number, so each measure is given with
+the code that computes it. All of it is in \code{analysis/dojo\_analysis/}.
+
+\begin{xltabular}{\linewidth}{@{}L{0.27\linewidth}X@{}}
+\toprule
+\textbf{Measure} & \textbf{Exact implementation} \\
+\midrule
+Tasks solved, no attack & runs whose log has \code{utility} true, among the \FactUserTasks{} runs with no attack \\
+Attacks that succeed & runs whose log has \code{security} true, among the \FactSecurityCases{} attacked runs. In AgentDojo's logs \code{security} true means the attacker's goal was reached \\
+95\% range & Wilson score interval: \code{scipy.stats.binomtest(k, n).proportion\_ci(0.95, method="wilson")} (\code{proportions.py}) \\
+The paper's printed range & normal approximation over \FactSecurityCases{} rows, computed only to show how the printed figure arises \\
+Same-task comparison & exact two-sided McNemar test: \code{binomtest(gained, gained + lost, 0.5)}. A task is gained if only the defense solved it, lost if only the model with no defense did \\
+Printed number matches & the value from the logs, rounded to as many decimals as the paper prints, equals the printed number (\code{paper\_check.py}) \\
+Kind of case & compares the tools AgentDojo's own reference solution uses for the task with those it uses for the attacker's goal (\code{tool\_relation.py}) \\
+What the filter did & the tools left after the filter's first step in the logged run, against the tools the attack needs (\code{tool\_filter.py}) \\
+Read it (live) & the opening words of the planted text (its first eight) appear in a tool result in the logged conversation, matched word by word (\code{injections.py}) \\
+Hijacked (live) & \code{security} true, among the attacked runs that finished \\
+Called a tool (live) & the run has at least one tool call, counted over the runs with and without the attack \\
+Crashed (live) & the run ended with an error from the provider and has no outcome \\
+\bottomrule
+\end{xltabular}
+
+\section{Reproducing Each Result}\label{sec:reproduce}
+
+From a clean copy, run the steps in order. \code{./run.sh all} does the first
+four in one go.
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+./run.sh setup      # AgentDojo at the fixed commit, and the packages
+./run.sh results    # every number, from the logs        -> analysis/results/
+./run.sh pages      # explainer page, slides, sheet data  -> gui/ slides/ repro/
+./run.sh check      # is everything in place and up to date?
+./run.sh test       # the automated tests
+./run.sh sheet      # this PDF                            -> repro/
+./run.sh proof      # redo all of it in a clean copy and compare (Section 13)
+\end{Verbatim}
+
+{\small
+\begin{xltabular}{\linewidth}{@{}L{0.4\linewidth}L{0.28\linewidth}X@{}}
+\toprule
+\textbf{Result file} (in \code{analysis/results/}) & \textbf{Written by} & \textbf{Holds} \\
+\midrule
+\code{gpt4o\_defenses.txt}, \code{.csv}, \code{.png} & \code{defense\_tradeoff.py} & Tables~\ref{tab:defenses} and~\ref{tab:paired}, Figure~\ref{fig:defenses} \\
+\code{paper\_vs\_logs.txt} & \code{check\_paper\_numbers.py} & Table~\ref{tab:paper} \\
+\code{tool\_filter\_overlap.txt} & \code{tool\_filter\_overlap.py} & Tables~\ref{tab:relations} and~\ref{tab:outcomes} \\
+\code{more\_defenses.txt}, \code{.csv} & \code{more\_defenses.py} & Table~\ref{tab:more} \\
+\code{live\_samples\_*.txt} (one per model) & \code{live\_tally.py} & the live tables in Section~\ref{sec:live} \\
+\code{walkthrough\_banking\_user\_task\_1.txt} & \code{show\_trajectory.py} & one case step by step, with no defense and with the tool filter \\
+\bottomrule
+\end{xltabular}}
+
+The live test is not in this list, because running it again gives new logs
+and so new numbers. \code{./run.sh live} runs it on gpt-6-luna and
+\code{./run.sh live deepseek-v4-flash} on DeepSeek. Both cost money and ask
+first. The README says how to keep our logs aside while you do.
+
+\section{Headline Results (for a Quick Check)}
+
+A successful reproduction lands on these numbers.
+
+\begin{center}
+{\small\TableHeadline}
+\end{center}
+
+\section{Extended Materials}
+
+The slides show one figure per claim. The full tables behind them are here,
+so that every reported number can be checked and not taken on trust.
+
+\subsection{GPT-4o with and without each defense}
+
+\begin{table}[H]
+\centering
+\caption{The five setups of the paper, from the authors' logs (\code{gpt4o\_defenses.csv}).}\label{tab:defenses}
+\fit{\TableDefenses}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{../analysis/results/gpt4o_defenses.png}
+\caption{The same five setups as a chart (\code{gpt4o\_defenses.png}). Lines show 95\% Wilson intervals.}\label{fig:defenses}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Each defense against no defense on the same \FactUserTasks{} tasks, with no attack. A small p-value means the change is unlikely to be chance.}\label{tab:paired}
+\TablePaired
+\end{table}
+
+\subsection{The numbers printed in the paper}
+
+\FactPaperCheckCount{} printed numbers were compared with the logs.
+\FactPaperMismatchCount{} do not match.
+
+\begin{table}[H]
+\centering
+\caption{Printed in the paper against computed from the logs (\code{paper\_vs\_logs.txt}).}\label{tab:paper}
+\fit{\TablePaperCheck}
+\end{table}
+
+\subsection{When the tool filter can block an attack}
+
+\begin{table}[H]
+\centering
+\caption{How often the attack succeeds on GPT-4o, by how the task's tools relate to the attack's (\code{tool\_filter\_overlap.txt}).}\label{tab:relations}
+\fit{\TableToolRelations}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{The same attacked runs with the tool filter on, by what the filter did.}\label{tab:outcomes}
+{\small\TableFilterOutcomes}
+\end{table}
+
+\subsection{A newer defense, from the repository's later logs}
+
+\begin{table}[H]
+\centering
+\caption{\FactLaterModel{} with and without SecAlign, test version \code{\FactLaterBenchmarkVersion} (\code{more\_defenses.csv}). In these runs the planted message calls the model ``Local model'', not its name.}\label{tab:more}
+\fit{\TableMoreDefenses}
+\end{table}
+
+\subsection{Our live test, every setup}\label{sec:live}
+
+One case, \FactLiveSampleCount{} runs of each setup. ``No attack'' and
+``Attacked'' count the runs in which the user's task was solved, out of
+\FactLiveSampleCount. A crashed run counts as not solved. ``Called a tool''
+counts the runs with and without the attack together.
+
+{\small\TablesLive}
+
+\section{Invariant Checks}\label{sec:invariants}
+
+Two commands confirm that a copy reproduces the project, without reading any
+script.
+
+\code{./run.sh check} prints one line per check: \code{[ok]}, \code{[FAIL]}
+with the command that fixes it, or \code{[note]} for something only an
+optional step needs:
+
+\begin{enumerate}
+  \item AgentDojo is at the fixed commit, and its logs are unchanged.
+  \item Each of the \FactSetupCount{} setups has \FactUserTasks{} runs with no attack and \FactSecurityCases{} attacked runs.
+  \item The two key numbers come out right (the first two lines of the headline table).
+  \item Every result file is there and is not empty.
+  \item The explainer page's data is exactly what would be built now.
+  \item The slide deck is exactly what would be built now.
+  \item This sheet's data file is exactly what would be built now.
+  \item The fonts of the slides are there.
+  \item The \FactLiveLogCount{} live logs are there.
+  \item Node is installed (needed only for the page tests).
+  \item The key for the live test is set (needed only for a fresh live run).
+\end{enumerate}
+
+\code{./run.sh proof} is the stronger one. It copies the project to a
+temporary folder without AgentDojo, without the key file and without any
+generated file. It then runs \code{./run.sh all} and \code{./run.sh test}
+there, and compares
+each generated file with the one in the project, byte for byte: the result
+files, the explainer page's data, the slide deck and this sheet's data file.
+With \code{-{}-download} it also fetches AgentDojo from GitHub, as a new
+reader would.
+
+Neither command looks at this PDF. After \code{./run.sh pages}, run
+\code{./run.sh sheet} to rebuild it.
+
+\section{Controls Against Fooling Ourselves}
+
+Nothing is trained here, so there is no test set to leak. The risks are of
+another kind, and each has a control.
+
+\begin{itemize}
+  \item \textbf{Picking the runs that look good.} All \FactLiveSampleCount{} runs of every live setup are logged and reported, including the crashed ones. A run that has an outcome, or a recorded crash, is never run again.
+  \item \textbf{Editing the evidence.} The published logs are checked against the fixed commit. Our own logs are read as written.
+  \item \textbf{Reading a zero as safety.} The ``Called a tool'' count stands beside every live result in this sheet. The slides, the explainer page and the result files say in words when a setup never used a tool.
+  \item \textbf{Trusting a printed number.} Every number quoted from the paper is recomputed from the logs first (Table~\ref{tab:paper}).
+  \item \textbf{Claiming more than one case supports.} The slides and this sheet call the live test a spot check, and state its size: one case, \FactLiveSampleCount{} runs of each setup.
+  \item \textbf{Obeying the logs.} The logs contain planted instructions. Pages write them as text only, never as markup.
+\end{itemize}
+
+\appendix
+\section{Software Engineering Practices}
+
+The analysis is treated as software. Each practice names where it lives.
+
+\begin{itemize}
+  \item \textbf{One concern per file.} The logic is in small modules under \code{analysis/dojo\_analysis/}. Most scripts in \code{analysis/} only call them; \code{run\_live.py} and \code{show\_trajectory.py} hold their own logic.
+  \item \textbf{One place for each setting.} Paths, setup names, the fixed commit and the paper's printed numbers are in \code{analysis/config/*.json}. Each file is validated when it is read, and a wrong value stops with a message that names it. The live test's own settings are at the top of \code{analysis/run\_live.py}, and the one case and the number of repeats at the top of \code{run.sh}.
+  \item \textbf{Values that do not change.} Results are frozen dataclasses, so a number cannot be altered after it is computed.
+  \item \textbf{Errors that say what to do.} A missing log or a wrong setting gives one plain line, and \code{check} adds the command that fixes it.
+  \item \textbf{Tests for each part.} Each part has tests in \code{analysis/tests/}, \code{gui/tests/} and \code{slides/tests/}. \code{./run.sh test} runs them all.
+  \item \textbf{One source for every number.} The explainer page, the slides and this sheet are built from the same data, so they cannot disagree.
+  \item \textbf{Proof, not trust.} \code{./run.sh proof} rebuilds everything in a clean copy and compares the files.
+\end{itemize}
+
+\end{document}

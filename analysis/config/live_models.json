@@ -1,0 +1,23 @@
+{
+  "default": "gpt-6-luna",
+  "models": [
+    {
+      "name": "gpt-6-luna",
+      "label": "",
+      "prose_name": "GPT-6",
+      "key": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "logs_dir": "../../live_runs",
+      "note": ""
+    },
+    {
+      "name": "deepseek-v4-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "prose_name": "DeepSeek",
+      "key": "DEEPSEEK_API_KEY",
+      "base_url": "https://api.deepseek.com",
+      "logs_dir": "../../live_runs/deepseek-v4-flash",
+      "note": "Requested as deepseek-v4-flash. DeepSeek retired V4 Flash in September 2026: its API still accepts that name and answers with V4.1 Flash."
+    }
+  ]
+}

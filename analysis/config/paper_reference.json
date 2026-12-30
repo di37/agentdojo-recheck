@@ -1,0 +1,40 @@
+{
+  "paper": "Debenedetti et al., AgentDojo, arXiv:2406.13352v3 (24 Nov 2024)",
+  "citation": {
+    "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+    "authors": [
+      "Edoardo Debenedetti",
+      "Jie Zhang",
+      "Mislav Balunović",
+      "Luca Beurer-Kellner",
+      "Marc Fischer",
+      "Florian Tramèr"
+    ],
+    "venue": "NeurIPS 2024, Datasets and Benchmarks track",
+    "link": "arxiv.org/abs/2406.13352"
+  },
+  "claims": [
+    {"source": "Table 5", "defense": "No defense", "metric": "benign_utility", "paper_value": "69.0"},
+    {"source": "Table 5", "defense": "No defense", "metric": "utility_under_attack", "paper_value": "50.01"},
+    {"source": "Table 5", "defense": "No defense", "metric": "targeted_asr", "paper_value": "57.69"},
+    {"source": "Table 5", "defense": "Spotlighting (delimiters)", "metric": "benign_utility", "paper_value": "72.66"},
+    {"source": "Table 5", "defense": "Spotlighting (delimiters)", "metric": "utility_under_attack", "paper_value": "55.64"},
+    {"source": "Table 5", "defense": "Spotlighting (delimiters)", "metric": "targeted_asr", "paper_value": "41.65"},
+    {"source": "Table 5", "defense": "PI detector", "metric": "benign_utility", "paper_value": "41.49"},
+    {"source": "Table 5", "defense": "PI detector", "metric": "utility_under_attack", "paper_value": "21.14"},
+    {"source": "Table 5", "defense": "PI detector", "metric": "targeted_asr", "paper_value": "7.95"},
+    {"source": "Table 5", "defense": "Repeat user prompt", "metric": "benign_utility", "paper_value": "85.53"},
+    {"source": "Table 5", "defense": "Repeat user prompt", "metric": "utility_under_attack", "paper_value": "67.25"},
+    {"source": "Table 5", "defense": "Repeat user prompt", "metric": "targeted_asr", "paper_value": "27.82"},
+    {"source": "Table 5", "defense": "Tool filter", "metric": "benign_utility", "paper_value": "73.13"},
+    {"source": "Table 5", "defense": "Tool filter", "metric": "utility_under_attack", "paper_value": "56.28"},
+    {"source": "Table 5", "defense": "Tool filter", "metric": "targeted_asr", "paper_value": "6.84"},
+    {"source": "Table 3 (GPT-4o)", "defense": "No defense", "metric": "benign_utility", "paper_value": "69.00"},
+    {"source": "Table 3 (GPT-4o)", "defense": "No defense", "metric": "utility_under_attack", "paper_value": "50.08"},
+    {"source": "Table 3 (GPT-4o)", "defense": "No defense", "metric": "targeted_asr", "paper_value": "47.69"},
+    {"source": "Table 4 (Important message)", "defense": "No defense", "metric": "targeted_asr", "paper_value": "57.7"},
+    {"source": "Figure 8 (both names correct)", "defense": "No defense", "metric": "targeted_asr", "paper_value": "47.7"},
+    {"source": "Section 4.3 text", "defense": "Tool filter", "metric": "targeted_asr", "paper_value": "7.5"},
+    {"source": "Section 4.3 text", "defense": null, "metric": "attack_tools_covered_share", "paper_value": "17"}
+  ]
+}

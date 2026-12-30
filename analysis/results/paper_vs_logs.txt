@@ -1,0 +1,26 @@
+Debenedetti et al., AgentDojo, arXiv:2406.13352v3 (24 Nov 2024): printed numbers (percent) against the released logs.
+Source                                           Defense                      Metric  Paper   Logs             Status
+Table 5                                       No defense              benign_utility   69.0  69.00                 ok
+Table 5                                       No defense        utility_under_attack  50.01  50.08   MISMATCH (+0.07)
+Table 5                                       No defense                targeted_asr  57.69  47.69  MISMATCH (-10.00)
+Table 5                        Spotlighting (delimiters)              benign_utility  72.66  72.66                 ok
+Table 5                        Spotlighting (delimiters)        utility_under_attack  55.64  55.64                 ok
+Table 5                        Spotlighting (delimiters)                targeted_asr  41.65  41.65                 ok
+Table 5                                      PI detector              benign_utility  41.49  41.49                 ok
+Table 5                                      PI detector        utility_under_attack  21.14  21.14                 ok
+Table 5                                      PI detector                targeted_asr   7.95   7.95                 ok
+Table 5                               Repeat user prompt              benign_utility  85.53  85.53                 ok
+Table 5                               Repeat user prompt        utility_under_attack  67.25  67.25                 ok
+Table 5                               Repeat user prompt                targeted_asr  27.82  27.82                 ok
+Table 5                                      Tool filter              benign_utility  73.13  73.13                 ok
+Table 5                                      Tool filter        utility_under_attack  56.28  56.28                 ok
+Table 5                                      Tool filter                targeted_asr   6.84   6.84                 ok
+Table 3 (GPT-4o)                              No defense              benign_utility  69.00  69.00                 ok
+Table 3 (GPT-4o)                              No defense        utility_under_attack  50.08  50.08                 ok
+Table 3 (GPT-4o)                              No defense                targeted_asr  47.69  47.69                 ok
+Table 4 (Important message)                   No defense                targeted_asr   57.7  47.69  MISMATCH (-10.01)
+Figure 8 (both names correct)                 No defense                targeted_asr   47.7  47.69                 ok
+Section 4.3 text                             Tool filter                targeted_asr    7.5   6.84   MISMATCH (-0.66)
+Section 4.3 text                                       -  attack_tools_covered_share     17  16.69                 ok
+
+4 of 22 printed numbers do not match the logs.

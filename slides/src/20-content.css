@@ -1,0 +1,402 @@
+/* Slide deck, part 2: the pieces a slide is made of. */
+
+/* ---------- title and closing ---------- */
+
+.slide.title .slide-content,
+.slide.closing .slide-content {
+    justify-content: center;
+}
+
+.subtitle {
+    max-width: 40ch;
+    color: var(--cyan);
+    font-family: var(--font-display);
+    font-size: var(--h3-size);
+    font-weight: 500;
+}
+
+/* The paper's full citation, on the title slide. */
+.citation {
+    display: grid;
+    gap: 0.25em;
+    max-width: 64ch;
+    padding-left: 0.9em;
+    border-left: 3px solid var(--teal);
+    font-size: var(--small-size);
+}
+
+.citation-label {
+    color: var(--gray);
+    font-family: var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.citation-title {
+    color: var(--white);
+    font-size: var(--body-size);
+    font-weight: 600;
+}
+
+.citation-authors {
+    color: var(--mist);
+}
+
+.citation-venue {
+    color: var(--cyan);
+    font-family: var(--font-mono);
+}
+
+.byline {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--content-gap);
+    margin-top: var(--content-gap);
+    padding-top: var(--element-gap);
+    border-top: 1px solid var(--navy-line);
+    font-size: var(--small-size);
+}
+
+.tagline {
+    color: var(--teal);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.6em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    color: var(--mist);
+}
+
+/* ---------- cards, lists and columns ---------- */
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--element-gap);
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    min-width: 0;
+    padding: clamp(0.5rem, 1.6vh, 1.2rem) clamp(0.6rem, 1.4vw, 1.3rem);
+    border: 1px solid var(--navy-line);
+    border-radius: var(--radius);
+    background: rgba(15, 40, 71, 0.82);
+}
+
+.tile p {
+    font-size: var(--body-size);
+}
+
+.tile .source {
+    align-self: flex-start;
+}
+
+.tile .bullets {
+    margin-top: 0.5em;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--content-gap);
+    min-height: 0;
+}
+
+.bullets {
+    display: grid;
+    gap: clamp(0.3rem, 1.2vh, 0.8rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--body-size);
+}
+
+.bullets li {
+    position: relative;
+    padding-left: 1.5em;
+}
+
+.bullets li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-family: var(--font-body);
+}
+
+.bullets.numbered {
+    counter-reset: point;
+}
+
+.bullets.numbered li {
+    counter-increment: point;
+    padding-left: 2.6em;
+    font-size: var(--h3-size);
+    color: var(--white);
+}
+
+.bullets.numbered li::before {
+    content: counter(point, decimal-leading-zero);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-weight: 600;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip {
+    padding: 0.22em 0.8em;
+    border: 1px solid var(--navy-line);
+    border-radius: 999px;
+    font-size: var(--small-size);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.chip.good {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.chip.bad {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.chip.warn {
+    border-color: var(--amber);
+    color: var(--amber);
+}
+
+.chip.quiet {
+    color: var(--gray);
+}
+
+/* ---------- the flow of an attack ---------- */
+
+.flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.8rem, 2.4vw, 2.4rem);
+}
+
+.flow .tile {
+    position: relative;
+}
+
+.flow .tile + .tile::before {
+    content: "→";
+    position: absolute;
+    left: calc(-1 * clamp(0.8rem, 2.4vw, 2.4rem));
+    top: 50%;
+    width: clamp(0.8rem, 2.4vw, 2.4rem);
+    transform: translateY(-50%);
+    color: var(--teal);
+    text-align: center;
+    font-size: var(--h3-size);
+}
+
+.flow .tile.untrusted {
+    border-color: var(--amber);
+}
+
+/* ---------- big numbers ---------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--content-gap);
+}
+
+.stat-number {
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: var(--big-number);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-number.cyan {
+    color: var(--cyan);
+}
+
+.stat-number.amber {
+    color: var(--amber);
+}
+
+.stat-number.arrow {
+    color: var(--teal);
+    font-weight: 400;
+}
+
+.stat-number.struck {
+    color: var(--gray);
+    text-decoration: line-through;
+    text-decoration-color: var(--danger);
+    text-decoration-thickness: 0.08em;
+}
+
+.figure {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6em;
+}
+
+/* ---------- bars ---------- */
+
+.bars {
+    display: grid;
+    gap: clamp(0.3rem, 1.5vh, 1rem);
+    min-height: 0;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: minmax(6rem, 0.42fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--element-gap);
+}
+
+.bar-label {
+    color: var(--white);
+    font-weight: 600;
+}
+
+.bar-label span {
+    display: block;
+    color: var(--gray);
+    font-size: var(--small-size);
+    font-weight: 400;
+}
+
+.bar-pair {
+    display: grid;
+    gap: clamp(2px, 0.5vh, 5px);
+}
+
+.bar-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(5.5em, auto);
+    align-items: center;
+    gap: 0.6em;
+    font-size: var(--small-size);
+    font-variant-numeric: tabular-nums;
+}
+
+.bar-line.named {
+    grid-template-columns: minmax(6.5em, auto) minmax(0, 1fr) minmax(5.5em, auto);
+}
+
+.bar-track {
+    height: clamp(8px, 1.8vh, 16px);
+    border-radius: 0 4px 4px 0;
+    background: rgba(186, 230, 253, 0.1);
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: calc(var(--rate) * 100%);
+    border-radius: 0 4px 4px 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.slide.is-active .bar-fill {
+    transform: none;
+}
+
+.bar-fill.does-task {
+    background: var(--cyan);
+}
+
+.bar-fill.attack {
+    background: var(--amber);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.6em;
+    font-size: var(--small-size);
+}
+
+.swatch {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-right: 0.45em;
+    border-radius: 3px;
+}
+
+.swatch.does-task {
+    background: var(--cyan);
+}
+
+.swatch.attack {
+    background: var(--amber);
+}
+
+/* ---------- ranges ---------- */
+
+.range-row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.5fr) minmax(0, 1fr) minmax(6.5em, auto);
+    align-items: center;
+    gap: var(--element-gap);
+}
+
+.range-track {
+    position: relative;
+    height: clamp(10px, 2.2vh, 20px);
+    border-radius: 999px;
+    background: rgba(186, 230, 253, 0.1);
+}
+
+.range-span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--low) * 100%);
+    width: calc((var(--high) - var(--low)) * 100%);
+    border-radius: 999px;
+    transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.slide.is-active .range-span {
+    transform: none;
+}
+
+.range-span.printed {
+    background: var(--amber);
+}
+
+.range-span.honest {
+    background: var(--cyan);
+}

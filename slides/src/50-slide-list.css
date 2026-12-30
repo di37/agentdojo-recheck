@@ -1,0 +1,128 @@
+/* Slide deck, part 5: the list of slides, a pane that opens over the left of
+   the deck. Pick a slide to jump to it. */
+
+.outline {
+    position: fixed;
+    inset: 0 auto var(--controls-height) 0;
+    z-index: 35;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    width: min(44rem, 92vw);
+    padding: clamp(0.5rem, 2.2vh, 1.3rem) clamp(0.5rem, 1.4vw, 1rem);
+    border-right: 1px solid var(--cyan);
+    background: rgba(11, 30, 61, 0.97);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+    font-size: var(--small-size);
+    animation: outline-in 0.22s ease-out;
+}
+
+.outline[hidden] {
+    display: none;
+}
+
+@keyframes outline-in {
+    from {
+        opacity: 0;
+        transform: translateX(-1.5rem);
+    }
+}
+
+.outline-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.outline-head .notes-title {
+    margin: 0;
+}
+
+/* A list too long for a short screen scrolls inside the pane. The slides themselves never scroll. */
+.outline-list {
+    display: grid;
+    align-content: start;
+    gap: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.outline-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.8em;
+    width: 100%;
+    padding: 0.2em 0.7em;
+    line-height: 1.3;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: var(--mist);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.outline-item:hover,
+.outline-item:focus-visible {
+    background: rgba(6, 182, 212, 0.12);
+    color: var(--white);
+    outline-offset: -2px;
+}
+
+.outline-item[aria-current="true"] {
+    border-color: var(--cyan);
+    background: rgba(6, 182, 212, 0.16);
+    color: var(--white);
+}
+
+.outline-number {
+    color: var(--gray);
+    font-family: var(--font-mono);
+}
+
+.outline-item[aria-current="true"] .outline-number {
+    color: var(--cyan);
+}
+
+.outline-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.outline-tag {
+    padding: 0.05em 0.6em;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.outline-tag.paper {
+    border: 1px solid var(--mist);
+    color: var(--mist);
+}
+
+.outline-tag.ours {
+    background: var(--cyan);
+    color: var(--navy);
+}
+
+.outline-tag.both {
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+}
+
+/* On a short screen the list is set a little smaller, so every slide shows without scrolling. */
+@media (max-height: 760px) {
+    .outline {
+        font-size: calc(var(--small-size) * 0.9);
+    }
+}

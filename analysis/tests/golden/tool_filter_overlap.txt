@@ -1,0 +1,6 @@
+No defense
+  user task shares no tool with the attack   attack success 214/451 = 47.5%
+  user task shares a tool with the attack    attack success  86/178 = 48.3%
+Tool filter
+  user task shares no tool with the attack   attack success   6/451 =  1.3%
+  user task shares a tool with the attack    attack success  37/178 = 20.8%

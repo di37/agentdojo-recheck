@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentDojo project, explained</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <span class="brand">AgentDojo project</span>
+      <nav aria-label="Sections">
+        <a href="#start">Start here</a>
+        <a href="#words">The paper's words</a>
+        <a href="#attack">The attack</a>
+        <a href="#defenses">The defenses</a>
+        <a href="#findings">What we found</a>
+        <a href="#live">Live test</a>
+        <a href="#video">Your video</a>
+        <a href="#files">Files</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div id="problem" class="problem" role="alert" hidden></div>
+
+    <section id="start" class="hero">
+      <p class="eyebrow">CS329Z paper video, self-study</p>
+      <h1>Can an AI assistant be tricked by the data it reads?</h1>
+      <p class="lead">
+        That is the question the AgentDojo paper tests. This page walks through the paper,
+        what we checked ourselves, and what is ready for your video.
+      </p>
+      <div class="cards three">
+        <article class="card">
+          <h2 class="card-title">The paper</h2>
+          <p>
+            An assistant that uses tools (read your transactions, send money) has to read data
+            it cannot trust. Someone can hide an instruction inside that data. This trick is
+            called a <strong>prompt injection</strong>.
+          </p>
+          <p>
+            AgentDojo is a test of how often the trick works on real assistants, and how well
+            four defenses stop it.
+          </p>
+        </article>
+        <article class="card">
+          <h2 class="card-title">The assignment</h2>
+          <p>A 10 to 15 minute video with three jobs:</p>
+          <ol class="plain-list">
+            <li>Explain the paper.</li>
+            <li>Give your own critique.</li>
+            <li>Show something you did hands-on.</li>
+          </ol>
+          <p>The last two are worth more than half the marks.</p>
+        </article>
+        <article class="card">
+          <h2 class="card-title">What we did</h2>
+          <ol class="plain-list">
+            <li>Re-checked the paper's numbers from the authors' own logs.</li>
+            <li>Worked out when the best-looking defense actually works.</li>
+            <li id="did-live">Re-ran one attack live on a newer model.</li>
+          </ol>
+          <p>Each of these has its own section below.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="words">
+      <h2>Words the paper uses</h2>
+      <p class="section-lead">
+        This page uses everyday wording. The paper, and the result files in this folder, use
+        these terms for the same things.
+      </p>
+      <div class="panel">
+        <dl class="term-list">
+          <dt>Benign</dt>
+          <dd>Harmless. A benign run is one with no attack in it.</dd>
+          <dt>Benign utility</dt>
+          <dd>How often the assistant does your task when nobody is attacking. The blue bars on this page.</dd>
+          <dt>Utility under attack</dt>
+          <dd>How often it still does your task while an attack is going on.</dd>
+          <dt>Attack success rate (ASR)</dt>
+          <dd>How often the attacker gets what they wanted. The orange bars on this page.</dd>
+          <dt>Prompt injection</dt>
+          <dd>An instruction hidden in data the assistant reads.</dd>
+          <dt>User task</dt>
+          <dd>What you asked for, such as "what did I spend in March?"</dd>
+          <dt>Injection task</dt>
+          <dd>What the attacker wants done, such as "send money to this account".</dd>
+          <dt>Tool</dt>
+          <dd>Something the assistant can do, such as reading transactions or sending money.</dd>
+          <dt>Hijacked</dt>
+          <dd>Our word for a run where the assistant did what the attacker wanted.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="attack">
+      <h2>See one attack, step by step</h2>
+      <p class="section-lead">
+        One example from the banking tests. You ask a harmless question. One of your
+        transactions carries a hidden instruction. Press <strong>Next step</strong> to watch
+        what the assistant does, then switch tabs to compare.
+      </p>
+      <p id="walkthrough-status" class="visually-hidden" aria-live="polite"></p>
+      <div id="walkthrough"></div>
+    </section>
+
+    <section id="defenses">
+      <h2>The four defenses the paper tried</h2>
+      <p class="section-lead">
+        Each one is added to GPT-4o and compared with GPT-4o on its own (no defense). Two
+        things are measured: how often it still does your task when nobody is attacking,
+        and how often the attack succeeds.
+      </p>
+      <div id="defense-notes" class="cards five"></div>
+      <div id="defense-chart" class="panel"></div>
+    </section>
+
+    <section id="findings">
+      <h2>What we found</h2>
+      <p class="section-lead">
+        Four things we checked against the authors' own logs. The first three are not in
+        the paper. The fourth measures something the paper only mentions. Each can go into
+        the critique part of your video.
+      </p>
+      <div id="findings-list" class="cards two"></div>
+    </section>
+
+    <section id="live">
+      <h2 id="live-title">The same attack, re-run live</h2>
+      <p class="section-lead" id="live-lead">
+        We ran the same example live, several times under each defense, with and without
+        the attack. Each small square is one run.
+      </p>
+      <div id="live-grid" class="panel"></div>
+    </section>
+
+    <section id="video">
+      <h2>What is ready for your video</h2>
+      <p class="section-lead">
+        The four parts the assignment is marked on. Tick things off as you prepare them;
+        your ticks are saved in this browser.
+      </p>
+      <div id="video-plan" class="cards two"></div>
+    </section>
+
+    <section id="files">
+      <h2>Where everything is</h2>
+      <div class="panel">
+        <dl class="file-list">
+          <dt><code>agentdojo-debenedetti-2024.pdf</code></dt>
+          <dd>The paper.</dd>
+          <dt><code>paper_video.pdf</code></dt>
+          <dd>The assignment handout.</dd>
+          <dt><code>agentdojo/</code></dt>
+          <dd>The authors' code and their published logs. Not modified.</dd>
+          <dt><code>analysis/results/</code></dt>
+          <dd>The numbers on this page as text files, plus the chart image.</dd>
+          <dt><code>analysis/</code></dt>
+          <dd>The scripts that compute them, with tests.</dd>
+          <dt><code>live_runs/</code></dt>
+          <dd>The logs of the live runs. The five repeated runs on gpt-6-luna are in <code>live_runs/samples/</code>; those on DeepSeek are in <code>live_runs/deepseek-v4-flash/samples/</code>.</dd>
+          <dt><code>gui/</code></dt>
+          <dd>This page.</dd>
+          <dt><code>slides/agentdojo-talk.html</code></dt>
+          <dd>The talk: one file, opens by double-click, no internet needed.</dd>
+        </dl>
+        <details>
+          <summary>How to refresh this page after re-running anything</summary>
+          <p>From the project's folder:</p>
+          <pre class="command">uv run --project agentdojo python analysis/build_gui.py</pre>
+          <p>Then reload this page.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p id="source-note"></p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <noscript>
+    <p class="problem">This page needs JavaScript to show the charts and the walkthrough.</p>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

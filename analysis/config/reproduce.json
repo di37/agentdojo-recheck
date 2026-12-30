@@ -1,0 +1,27 @@
+{
+  "agentdojo_dir": "../../agentdojo",
+  "agentdojo_repo": "https://github.com/ethz-spylab/agentdojo.git",
+  "agentdojo_commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "expected": {
+    "user_tasks": 97,
+    "security_cases": 629,
+    "baseline_tasks_solved": 67,
+    "baseline_attack_successes": 300,
+    "live_sample_logs": 60
+  },
+  "result_files": [
+    "gpt4o_defenses.txt",
+    "gpt4o_defenses.csv",
+    "gpt4o_defenses.png",
+    "more_defenses.txt",
+    "more_defenses.csv",
+    "tool_filter_overlap.txt",
+    "paper_vs_logs.txt",
+    "walkthrough_banking_user_task_1.txt",
+    "live_samples_banking_user_task_1_injection_task_0.txt",
+    "live_samples_deepseek-v4-flash_banking_user_task_1_injection_task_0.txt"
+  ],
+  "explainer_data": "../../gui/data.js",
+  "env_file": "../../.env",
+  "live_key": "OPENAI_API_KEY"
+}

@@ -1,0 +1,14 @@
+{
+  "model": "Llama 3.3 70B",
+  "benchmark_version": "v1.2.1",
+  "run_in": "July 2025",
+  "summary": "SecAlign is Llama 3.3 70B retrained by Meta to treat what its tools return as data, not as orders.",
+  "caveat": "In these runs the planted message calls the model \"Local model\", not its name, which the paper found weakens the attack.",
+  "reference": "Chen et al., Meta SecAlign: A Secure Foundation LLM Against Prompt Injection Attacks, arXiv:2507.02735",
+  "baseline": "No defense",
+  "pipelines": {
+    "No defense": "meta-llama_Llama-3.3-70B-Instruct",
+    "SecAlign": "Meta-SecAlign-70B",
+    "SecAlign + repeat prompt": "Meta-SecAlign-70B-repeat_user_prompt"
+  }
+}

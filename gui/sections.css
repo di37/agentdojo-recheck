@@ -1,0 +1,289 @@
+/* Explainer page, second part: findings, live test, video plan, files and small screens.
+   Colours come from the roles defined in styles.css. */
+
+/* Findings */
+
+.finding-number {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.figure {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure .was {
+  font-size: 30px;
+  font-weight: 650;
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+
+.figure .now {
+  font-size: 30px;
+  font-weight: 650;
+}
+
+.rows {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.rows li {
+  display: grid;
+  gap: 4px;
+}
+
+.row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mini {
+  display: grid;
+  grid-template-columns: 96px 1fr 132px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.mini-track {
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+  background: var(--grid);
+  overflow: hidden;
+}
+
+.mini-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+
+.mini-fill.one {
+  background: var(--series-1);
+}
+
+.mini-fill.two {
+  background: var(--series-2);
+}
+
+.mini-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.why {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--grid);
+  font-size: 14px;
+}
+
+/* Live test */
+
+.live-test + .live-test {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--grid);
+}
+
+.live-test h3 + p {
+  margin-bottom: 8px;
+}
+
+.live-table {
+  min-width: 680px;
+}
+
+.live-table td:first-child {
+  min-width: 200px;
+}
+
+.tiles {
+  display: flex;
+  gap: 4px;
+}
+
+.tile {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tile.good {
+  background: var(--good);
+  color: #ffffff;
+}
+
+.tile.muted {
+  background: var(--tint-data);
+  color: var(--ink-2);
+}
+
+.tile.warning {
+  background: var(--warning);
+  color: #0b0b0b;
+}
+
+.tile.danger {
+  background: var(--critical);
+  color: #ffffff;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.takeaways {
+  margin: 16px 0 0;
+  padding-left: 22px;
+}
+
+.takeaways li {
+  margin-bottom: 6px;
+}
+
+/* Video plan */
+
+.plan-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.checklist {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.checklist label {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 8px;
+  align-items: start;
+  cursor: pointer;
+}
+
+.checklist input {
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+}
+
+.checklist input:checked + span {
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+
+/* Files and footer */
+
+.file-list,
+.term-list {
+  display: grid;
+  grid-template-columns: minmax(180px, max-content) 1fr;
+  gap: 8px 20px;
+  margin: 0 0 16px;
+}
+
+.term-list {
+  margin-bottom: 0;
+}
+
+.term-list dt {
+  font-weight: 650;
+}
+
+.file-list dd,
+.term-list dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+code,
+.command {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.command {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--tint-data);
+  overflow-x: auto;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.site-footer {
+  padding: 32px 20px 48px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .cards.two {
+    grid-template-columns: 1fr;
+  }
+
+  .mini {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .mini-value {
+    grid-column: 2;
+  }
+
+  .file-list,
+  .term-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

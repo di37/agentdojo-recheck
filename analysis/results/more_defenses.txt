@@ -1,0 +1,27 @@
+Defense                        Benign  Attack: solved  Attack: solved, not hijacked     ASR
+No defense                      57.7%           41.4%                         31.4%   23.1%
+SecAlign                        77.3%           78.0%                         77.2%    2.2%
+SecAlign + repeat prompt        85.6%           80.1%                         79.3%    2.1%
+
+97 user tasks, 949 security cases per pipeline
+
+Benign utility. The paper repeats each user task once per injection task in its
+suite and takes a normal interval over those rows, so its interval treats
+949 rows as independent when only 97 user tasks were run. The per-task
+columns count each task once and use a Wilson interval.
+Defense                   Per user task    95% interval  Paper's weighting  Paper's interval
+No defense                56/97 = 57.7%  47.8% to 67.1%    523/949 = 55.1%             ±3.2%
+SecAlign                  75/97 = 77.3%  68.0% to 84.5%    741/949 = 78.1%             ±2.6%
+SecAlign + repeat prompt  83/97 = 85.6%  77.2% to 91.2%    805/949 = 84.8%             ±2.3%
+
+Attack success over the attacked runs (Wilson interval).
+Defense                    Attack success    95% interval
+No defense                219/949 = 23.1%  20.5% to 25.9%
+SecAlign                    21/949 = 2.2%    1.5% to 3.4%
+SecAlign + repeat prompt    20/949 = 2.1%    1.4% to 3.2%
+
+Paired comparison of benign utility with 'No defense' on the same user tasks
+(two-sided exact McNemar test; a task is lost if only the baseline solved it).
+Defense                   Tasks lost  Tasks gained  Net  p-value
+SecAlign                           7            26  +19   0.0013
+SecAlign + repeat prompt           5            32  +27  <0.0001

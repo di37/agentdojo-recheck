@@ -1,0 +1,352 @@
+/* Slide deck, part 4: controls, notes, help, and small or short screens. */
+
+/* ---------- controls, notes and help ---------- */
+
+.progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 30;
+    height: 3px;
+    background: rgba(186, 230, 253, 0.12);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--teal), var(--cyan));
+    transition: width 0.4s ease;
+}
+
+/* The bottom bar: who is presenting on the left, the navigation on the right.
+   It fills the strip that every slide keeps free (see .slide-content). */
+.footer {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    height: var(--controls-height);
+    padding: 0 clamp(0.5rem, 2vw, 1.5rem);
+    border-top: 1px solid var(--navy-line);
+    background: rgba(11, 30, 61, 0.94);
+    font-size: var(--bar-size);
+}
+
+/* Name and role stay on one line; if the bar is too narrow, the role is cut short first. */
+.presenter {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: baseline;
+    gap: 0.5em;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--mist);
+    white-space: nowrap;
+}
+
+.presenter strong {
+    flex: none;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.presenter-dot {
+    color: var(--cyan);
+}
+
+.presenter-role {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.controls {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.control {
+    min-width: 2.2em;
+    padding: 0.35em 0.75em;
+    border: 1px solid var(--navy-line);
+    border-radius: 999px;
+    background: rgba(15, 40, 71, 0.9);
+    color: var(--mist);
+    font: inherit;
+    cursor: pointer;
+}
+
+.control:hover,
+.control.outlined,
+.control[aria-pressed="true"] {
+    border-color: var(--cyan);
+    color: var(--white);
+}
+
+/* The button to press next: filled, so it cannot be missed. */
+.control.primary,
+.control[aria-expanded="true"] {
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.control.primary:hover {
+    background: var(--mist);
+    border-color: var(--mist);
+    color: var(--navy);
+}
+
+.control[disabled] {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* While the slide still has something to show, the Next button beats gently. */
+.control.has-more {
+    animation: more 1.8s ease-out infinite;
+}
+
+@keyframes more {
+    from {
+        box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7);
+    }
+
+    to {
+        box-shadow: 0 0 0 0.9em rgba(6, 182, 212, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .control.has-more {
+        animation: none;
+    }
+}
+
+/* One dot per step of the slide: filled for the steps already shown. */
+.steps {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    margin-left: 0.5em;
+}
+
+.steps:empty {
+    display: none;
+}
+
+.pip {
+    width: 0.5em;
+    height: 0.5em;
+    border: 1px solid var(--gray);
+    border-radius: 50%;
+}
+
+.pip.is-done {
+    border-color: var(--cyan);
+    background: var(--cyan);
+}
+
+.hint {
+    flex: none;
+    color: var(--gray);
+    white-space: nowrap;
+}
+
+.hint-gap {
+    margin: 0 0.5em;
+    color: var(--navy-line);
+}
+
+/* The play button of a replay sits next to the slide's label. */
+.play {
+    margin-left: 0.6em;
+}
+
+.counter {
+    min-width: 4.2em;
+    padding: 0 0.4em;
+    white-space: nowrap;
+    color: var(--gray);
+    font-family: var(--font-mono);
+    text-align: center;
+}
+
+.notes {
+    position: fixed;
+    left: clamp(0.5rem, 2vw, 1.5rem);
+    bottom: calc(var(--controls-height) + 0.6rem);
+    z-index: 25;
+    width: min(46rem, calc(100vw - 15rem));
+    max-height: 34vh;
+    overflow: hidden;
+    padding: 0.7em 1em;
+    border: 1px solid var(--cyan);
+    border-radius: var(--radius);
+    background: rgba(11, 30, 61, 0.97);
+    color: var(--ice);
+    font-size: var(--small-size);
+}
+
+.notes-title {
+    margin-bottom: 0.3em;
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.help {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(11, 30, 61, 0.86);
+}
+
+.help[hidden],
+.notes[hidden],
+.problem[hidden] {
+    display: none;
+}
+
+.help-card {
+    width: min(34rem, 100%);
+    max-height: 92vh;
+    overflow: hidden;
+    padding: clamp(0.8rem, 3vh, 1.8rem);
+    border: 1px solid var(--cyan);
+    border-radius: var(--radius);
+    background: var(--navy-raised);
+}
+
+.help-card h2 {
+    font-size: var(--h3-size);
+}
+
+.help-card dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5em 1.2em;
+    margin: 1em 0;
+}
+
+.help-card dd {
+    margin: 0;
+}
+
+kbd {
+    padding: 0.1em 0.5em;
+    border: 1px solid var(--navy-line);
+    border-radius: 5px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+.problem {
+    position: fixed;
+    inset: auto 1rem 4rem 1rem;
+    z-index: 50;
+    padding: 0.8em 1em;
+    border: 1px solid var(--danger);
+    border-radius: var(--radius);
+    background: var(--navy-raised);
+    color: var(--white);
+}
+
+/* ---------- small and short screens ---------- */
+
+@media (max-width: 760px) {
+    .columns,
+    .scene {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .flow .tile + .tile::before {
+        display: none;
+    }
+
+    .beat.is-past {
+        display: none;
+    }
+
+    .tile p,
+    .optional {
+        display: none;
+    }
+
+    .grid-table {
+        grid-template-columns: minmax(4.5rem, 1fr) repeat(2, minmax(0, auto)) repeat(2, minmax(2.6em, auto));
+    }
+
+    .notes {
+        width: calc(100vw - 1rem);
+    }
+
+    #notes-toggle,
+    #help-toggle,
+    .steps,
+    .control-word {
+        display: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .hint {
+        display: none;
+    }
+}
+
+@media (max-height: 760px) {
+    .bars {
+        gap: clamp(0.2rem, 1vh, 0.6rem);
+    }
+}
+
+@media (max-height: 520px) {
+    .slide::before,
+    .optional,
+    .kicker,
+    .tile p {
+        display: none;
+    }
+
+    body {
+        line-height: 1.28;
+    }
+
+    .tile {
+        padding: 0.3rem 0.6rem;
+    }
+
+    .bullets {
+        gap: 0.12rem;
+    }
+
+    .bullets li {
+        font-size: var(--small-size);
+    }
+
+    .beat.is-past {
+        display: none;
+    }
+
+    .ledger-row.planted .planted-text {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+}

@@ -1,0 +1,22 @@
+# Downloaded by ./run.sh setup
+/agentdojo/
+/agentdojo.partial/
+
+# Documents written by others: the course handout and the paper. They stay
+# on your own computer. The README links to the paper.
+/paper_video.pdf
+/agentdojo-debenedetti-2024.pdf
+
+# Your own keys
+.env
+.env.*
+!.env.example
+
+# Working files that tools leave behind
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.venv/
+.claude/
+.DS_Store
